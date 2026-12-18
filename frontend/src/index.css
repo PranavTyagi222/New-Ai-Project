@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-900 text-white font-sans antialiased;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-navy-700 rounded-2xl border border-white/10 shadow-xl;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-teal-500 to-teal-400 hover:from-teal-600 hover:to-teal-500
+           text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200
+           shadow-lg hover:shadow-teal-500/25 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 hover:bg-white/20 text-white font-medium px-6 py-3
+           rounded-xl border border-white/20 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-white/70 hover:text-white hover:bg-white/10 font-medium px-4 py-2
+           rounded-lg transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-navy-800 border border-white/20 text-white rounded-xl px-4 py-3
+           placeholder-white/30 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500/50
+           transition-colors;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-white/70 mb-1.5;
+  }
+
+  .badge-low {
+    @apply bg-green-500/20 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+
+  .badge-medium {
+    @apply bg-yellow-500/20 text-yellow-400 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+
+  .badge-high {
+    @apply bg-orange-500/20 text-orange-400 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+
+  .badge-very_high {
+    @apply bg-red-500/20 text-red-400 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms, transform 200ms;
+}
