@@ -25,11 +25,8 @@ Base.metadata.create_all(bind=engine)
 client = TestClient(app)
 
 
-@pytest.fixture(autouse=True)
-def clean_db():
-    """Drop and recreate tables before each test."""
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
+@pytest.fixture  # suite-wide reset now lives in tests/conftest.py
+def clean_db_unused():
     yield
 
 
@@ -140,7 +137,7 @@ def test_simulate_full():
     }, headers=headers)
     assert r.status_code == 200
     data = r.json()
-    assert len(data["scenarios"]) == 4
+    assert len(data["scenarios"]) >= 5
     assert data["recommended_scenario"] in ["Upfront Purchase", "EMI Plan", "Delayed Purchase", "Status Quo"]
     assert data["ai_explanation"]
 

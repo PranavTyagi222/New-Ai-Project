@@ -10,6 +10,7 @@ from app.models.financial import FinancialProfile, RecurringCommitment, SavingsG
 from app.schemas.financial import BaselineIn, BaselineOut, CommitmentOut, SavingsGoalOut
 from app.routers.deps import get_current_user
 from app.services.calculator import calculate_base_surplus
+from app.services.automation import run_event
 
 router = APIRouter(prefix="/api/v1/baseline", tags=["baseline"])
 
@@ -80,11 +81,15 @@ def save_baseline(
             target_amount=g.target_amount,
             current_amount=g.current_amount,
             monthly_contribution=g.monthly_contribution,
+            target_date=g.target_date,
+            is_active=True,
         ))
+
 
     db.commit()
     db.refresh(profile)
     db.refresh(current_user)
+    run_event(db, current_user, "profile_updated", event_key=None)
 
     commitments_total = sum(c.amount for c in payload.commitments)
     surplus = calculate_base_surplus(

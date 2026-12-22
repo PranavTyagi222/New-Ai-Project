@@ -1,15 +1,29 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
-import Navbar from './components/Navbar'
+import { OnboardingProvider } from './contexts/OnboardingContext'
+import OnboardingController from './onboarding/OnboardingController'
+import AppLayout from './components/AppLayout'
 import Spinner from './components/Spinner'
 
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
-import ProfilePage from './pages/ProfilePage'
+import CopilotPage from './pages/CopilotPage'
+import TwinPage from './pages/TwinPage'
 import SimulatorPage from './pages/SimulatorPage'
+import RiskPage from './pages/RiskPage'
+import AnalyticsPage from './pages/AnalyticsPage'
+import TransactionsPage from './pages/TransactionsPage'
+import AccountsPage from './pages/AccountsPage'
+import BudgetsPage from './pages/BudgetsPage'
+import AutomationPage from './pages/AutomationPage'
+import GoalsPage from './pages/GoalsPage'
+import SecurityPage from './pages/SecurityPage'
+import ReportsPage from './pages/ReportsPage'
+import SettingsPage from './pages/SettingsPage'
 import HistoryPage from './pages/HistoryPage'
+import HelpPage from './pages/HelpPage'
 
 function ProtectedRoute({ children }) {
   const { user, initialized } = useAuth()
@@ -35,16 +49,24 @@ function PublicOnlyRoute({ children }) {
   return user ? <Navigate to="/dashboard" replace /> : children
 }
 
-function AppLayout({ children }) {
-  return (
-    <>
-      <Navbar />
-      <main className="pt-16 min-h-screen">
-        {children}
-      </main>
-    </>
-  )
-}
+const PROTECTED_PAGES = [
+  ['/dashboard', DashboardPage],
+  ['/copilot', CopilotPage],
+  ['/twin', TwinPage],
+  ['/simulator', SimulatorPage],
+  ['/risk', RiskPage],
+  ['/analytics', AnalyticsPage],
+  ['/accounts', AccountsPage],
+  ['/budgets', BudgetsPage],
+  ['/transactions', TransactionsPage],
+  ['/automation', AutomationPage],
+  ['/goals', GoalsPage],
+  ['/security', SecurityPage],
+  ['/reports', ReportsPage],
+  ['/settings', SettingsPage],
+  ['/history', HistoryPage],
+  ['/help', HelpPage],
+]
 
 function AppRoutes() {
   return (
@@ -54,27 +76,17 @@ function AppRoutes() {
       <Route path="/login" element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
       <Route path="/register" element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
 
+      {/* Legacy route */}
+      <Route path="/profile" element={<Navigate to="/settings" replace />} />
+
       {/* Protected */}
-      <Route path="/dashboard" element={
-        <ProtectedRoute>
-          <AppLayout><DashboardPage /></AppLayout>
-        </ProtectedRoute>
-      } />
-      <Route path="/profile" element={
-        <ProtectedRoute>
-          <AppLayout><ProfilePage /></AppLayout>
-        </ProtectedRoute>
-      } />
-      <Route path="/simulator" element={
-        <ProtectedRoute>
-          <AppLayout><SimulatorPage /></AppLayout>
-        </ProtectedRoute>
-      } />
-      <Route path="/history" element={
-        <ProtectedRoute>
-          <AppLayout><HistoryPage /></AppLayout>
-        </ProtectedRoute>
-      } />
+      {PROTECTED_PAGES.map(([path, Page]) => (
+        <Route key={path} path={path} element={
+          <ProtectedRoute>
+            <AppLayout><Page /></AppLayout>
+          </ProtectedRoute>
+        } />
+      ))}
 
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
@@ -85,7 +97,10 @@ function AppRoutes() {
 export default function App() {
   return (
     <AuthProvider>
-      <AppRoutes />
+      <OnboardingProvider>
+        <OnboardingController />
+        <AppRoutes />
+      </OnboardingProvider>
     </AuthProvider>
   )
 }

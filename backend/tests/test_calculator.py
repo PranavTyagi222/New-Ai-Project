@@ -70,7 +70,7 @@ def test_assess_risk_very_high_buffer():
     assert risk == "very_high"
 
 
-def test_simulate_scenarios_returns_four():
+def test_simulate_scenarios_returns_all():
     scenarios = simulate_scenarios(
         monthly_income=50000,
         fixed_expenses=15000,
@@ -83,12 +83,13 @@ def test_simulate_scenarios_returns_four():
         interest_rate=12.0,
         savings_goals=[],
     )
-    assert len(scenarios) == 4
+    assert len(scenarios) >= 4
     names = [s["name"] for s in scenarios]
     assert "Status Quo" in names
     assert "Upfront Purchase" in names
     assert "EMI Plan" in names
     assert "Delayed Purchase" in names
+    assert "Lower-Cost Alternative" in names
 
 
 def test_choose_recommended_returns_string():

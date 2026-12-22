@@ -1,6 +1,6 @@
 from pydantic import BaseModel, field_validator
 from typing import Optional, List
-from datetime import datetime
+from datetime import datetime, date
 
 
 # ── Financial Profile ────────────────────────────────────────────────────────
@@ -27,6 +27,7 @@ class SavingsGoalBase(BaseModel):
     target_amount: float
     current_amount: float = 0.0
     monthly_contribution: float = 0.0
+    target_date: Optional[date] = None
 
 
 class SavingsGoalCreate(SavingsGoalBase):

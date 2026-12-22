@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { TrendingUp, Zap, Shield, Target, Calculator, Heart } from 'lucide-react'
+import { TrendingUp, Zap, Shield, Target, Calculator, GitBranch, Sparkles, LineChart, ListTree } from 'lucide-react'
 
 export default function LandingPage() {
   return (
@@ -18,10 +18,12 @@ export default function LandingPage() {
               FinWise <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-teal-600">AI</span>
             </h1>
             <p className="text-xl sm:text-2xl text-white/70 mb-8 max-w-2xl mx-auto">
-              AI-Powered Financial Decision & Health Companion
+              An AI-Powered Financial Decision Intelligence & Digital Twin Platform
             </p>
             <p className="text-base sm:text-lg text-white/50 mb-10 max-w-xl mx-auto">
-              Make smarter purchase decisions. Know if you can afford it before spending. Built for students and young professionals.
+              FinWise AI does not merely tell you what you spent. It simulates what may happen to your
+              financial future when you make different decisions — then explains the risks and helps you
+              choose a better strategy.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/register" className="btn-primary w-full sm:w-auto">
@@ -40,34 +42,34 @@ export default function LandingPage() {
         <h2 className="text-3xl sm:text-4xl font-bold text-white text-center mb-12">Why FinWise AI?</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <FeatureCard
-            icon={Calculator}
-            title="Purchase Simulator"
-            description="Compare upfront, EMI, and delayed purchase scenarios before spending."
+            icon={GitBranch}
+            title="Financial Digital Twin"
+            description="Simulate income shocks, new EMIs, emergencies and purchases against your real finances before committing."
           />
           <FeatureCard
-            icon={Zap}
-            title="Real-Time Analysis"
-            description="Instant financial calculations with accurate EMI and risk assessment."
+            icon={Calculator}
+            title="Purchase Decision Intelligence"
+            description="Compare upfront, EMI, delayed and lower-cost alternatives with computed affordability and risk."
           />
           <FeatureCard
             icon={Shield}
-            title="Safety First"
-            description="See how purchases impact your emergency buffer and savings goals."
+            title="Explainable Risk Engine"
+            description="A 0–100 Financial Health Score plus threshold-based risk indicators that state exactly why they fired."
           />
           <FeatureCard
-            icon={Target}
-            title="Goal Tracking"
-            description="Track savings goals and understand how purchases delay them."
+            icon={Sparkles}
+            title="Context-Aware AI Copilot"
+            description="Groq-powered guidance over your validated numbers — with a deterministic offline engine as fallback."
           />
           <FeatureCard
-            icon={Heart}
-            title="AI Insights"
-            description="Get educational financial explanations powered by AI."
+            icon={LineChart}
+            title="Predictive Analytics"
+            description="Moving-average and trend-based forecasts for expenses, cash flow and savings, with honest accuracy labels."
           />
           <FeatureCard
-            icon={TrendingUp}
-            title="Decision History"
-            description="Review past decisions and build better spending habits."
+            icon={ListTree}
+            title="Transaction Intelligence"
+            description="CSV import with duplicate detection, categorisation, anomaly and recurring-payment detection."
           />
         </div>
       </div>
@@ -76,11 +78,11 @@ export default function LandingPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
         <h2 className="text-3xl sm:text-4xl font-bold text-white text-center mb-12">How It Works</h2>
         <div className="space-y-6">
-          <StepCard step="1" title="Set Up Your Profile" desc="Enter your income, expenses, and savings goals." />
-          <StepCard step="2" title="Simulate Purchase" desc="Enter what you want to buy and your payment plan." />
-          <StepCard step="3" title="Compare Scenarios" desc="See upfront vs EMI vs delayed purchase options." />
-          <StepCard step="4" title="Get AI Advice" desc="Receive personalized financial insights and recommendations." />
-          <StepCard step="5" title="Make Your Decision" desc="Choose your path and track it in your history." />
+          <StepCard step="1" title="Set up your profile" desc="Enter income, expenses, commitments and savings goals." />
+          <StepCard step="2" title="Import transactions" desc="Upload a statement CSV — duplicates, categories, anomalies and recurring payments are detected." />
+          <StepCard step="3" title="Simulate decisions" desc="Run the Purchase Simulator and the Financial Digital Twin to compare futures." />
+          <StepCard step="4" title="Understand your risk" desc="Read the explainable health score, risk indicators and personalised recommendations." />
+          <StepCard step="5" title="Ask the AI Copilot" desc="Get guidance grounded in your validated numbers, then record your decision." />
         </div>
       </div>
 

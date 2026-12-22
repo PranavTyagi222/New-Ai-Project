@@ -64,13 +64,15 @@ def calculate_base_surplus(
 def months_to_goal(
     target_amount: float,
     current_amount: float,
-    monthly_contribution: float,
+    monthly_contribution: Optional[float] = None,
 ) -> Optional[float]:
-    """How many months to reach a savings goal given a monthly contribution."""
+    """How many months to reach a savings goal given a monthly contribution.
+
+    A missing/zero contribution returns None: the goal has no funding path."""
     remaining = _d(target_amount) - _d(current_amount)
     if remaining <= 0:
         return 0.0
-    if monthly_contribution <= 0:
+    if monthly_contribution is None or _d(monthly_contribution) <= 0:
         return None  # never reached
     months = remaining / _d(monthly_contribution)
     return float(months.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
@@ -270,7 +272,30 @@ def simulate_scenarios(
         ),
     }
 
-    return [scenario_status_quo, scenario_upfront, scenario_emi, scenario_delayed]
+    # ── Scenario 5: Lower-Cost Alternative (assume a 25% cheaper option) ─────
+    alt_amount = round(purchase_amount * 0.75, 2)
+    alt_buffer = current_savings - alt_amount
+    alt_surplus = base_surplus
+    alt_gm = goal_metrics(alt_surplus)
+    alt_risk = assess_risk(alt_surplus, alt_buffer, minimum_buffer, monthly_income)
+    scenario_alternative = {
+        "name": "Lower-Cost Alternative",
+        "monthly_surplus": round(alt_surplus, 2),
+        "monthly_emi": 0.0,
+        "cash_buffer_after": round(alt_buffer, 2),
+        "total_interest": 0.0,
+        "months_to_goal": alt_gm["months_to_goal"],
+        "goal_delay_days": alt_gm["goal_delay_days"],
+        "affordability_risk": alt_risk,
+        "can_afford": alt_buffer >= minimum_buffer,
+        "notes": (
+            f"Buy a 25% cheaper alternative for ₹{alt_amount:,.0f} upfront. "
+            f"Savings drop to ₹{alt_buffer:,.0f} instead of ₹{up_buffer:,.0f}."
+        ),
+    }
+
+    return [scenario_status_quo, scenario_upfront, scenario_emi, scenario_delayed, scenario_alternative]
+
 
 
 def choose_recommended(scenarios: List[Dict]) -> str:
